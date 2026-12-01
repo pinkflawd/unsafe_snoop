@@ -1,0 +1,945 @@
+
+========== [1] deref of raw pointer at ../testcases.rs:8:14: 8:16
+--- HIR
+Unary(
+    Deref,
+    Expr {
+        hir_id: HirId(DefId(0:4 ~ testcases[2ea0]::read_raw).7),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:8:15: 8:16 (#0),
+                    res: Local(
+                        HirId(DefId(0:4 ~ testcases[2ea0]::read_raw).2),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: p#0,
+                            hir_id: HirId(DefId(0:4 ~ testcases[2ea0]::read_raw).8),
+                            res: Local(
+                                HirId(DefId(0:4 ~ testcases[2ea0]::read_raw).2),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:8:15: 8:16 (#0),
+    },
+)
+--- THIR
+Deref { arg: e1 } : i32
+VarRef { id: LocalVarId(HirId(DefId(0:4 ~ testcases[2ea0]::read_raw).2)) } : *const i32
+
+--- MIR
+bb0: _2 = copy _1 as *const () (PtrToPtr)
+bb0: _3 = copy _2 as usize (Transmute)
+bb0: _4 = Sub(const <i32 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize)
+bb0: _5 = BitAnd(copy _3, copy _4)
+bb0: _6 = Eq(copy _5, const 0_usize)
+bb0: assert(copy _6, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <i32 as std::mem::SizedTypeProperties>::ALIGN, copy _3) -> [success: bb1, unwind unreachable]
+bb1: _7 = copy _1 as *const () (PtrToPtr)
+bb1: _8 = copy _7 as usize (Transmute)
+bb1: _9 = Ne(const <i32 as std::mem::SizedTypeProperties>::SIZE, const 0_usize)
+bb1: _10 = Eq(copy _8, const 0_usize)
+bb1: _11 = BitAnd(copy _10, copy _9)
+bb1: _12 = Not(copy _11)
+bb1: assert(copy _12, "null pointer dereference occurred") -> [success: bb2, unwind unreachable]
+bb2: _0 = copy (*_1)
+
+========== [2] deref of raw pointer at ../testcases.rs:37:14: 37:16
+--- HIR
+Unary(
+    Deref,
+    Expr {
+        hir_id: HirId(DefId(0:10 ~ testcases[2ea0]::double_raw).8),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:37:15: 37:16 (#0),
+                    res: Local(
+                        HirId(DefId(0:10 ~ testcases[2ea0]::double_raw).2),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: p#0,
+                            hir_id: HirId(DefId(0:10 ~ testcases[2ea0]::double_raw).9),
+                            res: Local(
+                                HirId(DefId(0:10 ~ testcases[2ea0]::double_raw).2),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:37:15: 37:16 (#0),
+    },
+)
+--- THIR
+Deref { arg: e1 } : i32
+VarRef { id: LocalVarId(HirId(DefId(0:10 ~ testcases[2ea0]::double_raw).2)) } : *const i32
+
+--- MIR
+bb0: StorageLive(_2)
+bb0: _4 = copy _1 as *const () (PtrToPtr)
+bb0: _5 = copy _4 as usize (Transmute)
+bb0: _6 = Sub(const <i32 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize)
+bb0: _7 = BitAnd(copy _5, copy _6)
+bb0: _8 = Eq(copy _7, const 0_usize)
+bb0: assert(copy _8, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <i32 as std::mem::SizedTypeProperties>::ALIGN, copy _5) -> [success: bb2, unwind unreachable]
+bb2: _9 = copy _1 as *const () (PtrToPtr)
+bb2: _10 = copy _9 as usize (Transmute)
+bb2: _11 = Ne(const <i32 as std::mem::SizedTypeProperties>::SIZE, const 0_usize)
+bb2: _12 = Eq(copy _10, const 0_usize)
+bb2: _13 = BitAnd(copy _12, copy _11)
+bb2: _14 = Not(copy _13)
+bb2: assert(copy _14, "null pointer dereference occurred") -> [success: bb3, unwind unreachable]
+bb3: _2 = copy (*_1)
+
+========== [3] deref of raw pointer at ../testcases.rs:47:22: 47:24
+--- HIR
+Unary(
+    Deref,
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).21),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:47:23: 47:24 (#0),
+                    res: Local(
+                        HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: p#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).22),
+                            res: Local(
+                                HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:47:23: 47:24 (#0),
+    },
+)
+--- THIR
+Deref { arg: e9 } : i32
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).16)) } : *const i32
+
+--- MIR
+bb0: _112 = copy _2 as *const () (PtrToPtr)
+bb0: _113 = copy _112 as usize (Transmute)
+bb0: _114 = Sub(const <i32 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize)
+bb0: _115 = BitAnd(copy _113, copy _114)
+bb0: _116 = Eq(copy _115, const 0_usize)
+bb0: assert(copy _116, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <i32 as std::mem::SizedTypeProperties>::ALIGN, copy _113) -> [success: bb37, unwind unreachable]
+bb37: _117 = copy _2 as *const () (PtrToPtr)
+bb37: _118 = copy _117 as usize (Transmute)
+bb37: _119 = Ne(const <i32 as std::mem::SizedTypeProperties>::SIZE, const 0_usize)
+bb37: _120 = Eq(copy _118, const 0_usize)
+bb37: _121 = BitAnd(copy _120, copy _119)
+bb37: _122 = Not(copy _121)
+bb37: assert(copy _122, "null pointer dereference occurred") -> [success: bb38, unwind unreachable]
+bb38: _4 = copy (*_2)
+
+========== [4] call to unsafe function `FnDef(DefId(0:4 ~ testcases[2ea0]::read_raw), Binder { value: [], bound_vars: [] })` at ../testcases.rs:50:22: 50:33
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).29),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:50:22: 50:30 (#0),
+                    res: Def(
+                        Fn,
+                        DefId(0:4 ~ testcases[2ea0]::read_raw),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: read_raw#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).30),
+                            res: Def(
+                                Fn,
+                                DefId(0:4 ~ testcases[2ea0]::read_raw),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:50:22: 50:30 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).31),
+            kind: Path(
+                Resolved(
+                    None,
+                    Path {
+                        span: ../testcases.rs:50:31: 50:32 (#0),
+                        res: Local(
+                            HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                        ),
+                        segments: [
+                            PathSegment {
+                                ident: p#0,
+                                hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).32),
+                                res: Local(
+                                    HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                                ),
+                                args: None,
+                                infer_args: true,
+                                delegation_child_segment: false,
+                            },
+                        ],
+                    },
+                ),
+            ),
+            span: ../testcases.rs:50:31: 50:32 (#0),
+        },
+    ],
+)
+--- THIR
+Call { ty: FnDef(DefId(0:4 ~ testcases[2ea0]::read_raw), Binder { value: [], bound_vars: [] }), fun: e17, args: [e15], f
+ZstLiteral { user_ty: None } : FnDef(DefId(0:4 ~ testcases[2ea0]::read_raw), Binder { value: [], bound_vars: [] })
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).16)) } : *const i32
+
+--- MIR
+bb1: StorageDead(_6)
+bb38: StorageLive(_6)
+bb38: _6 = copy _2
+bb38: _5 = read_raw(move _6) -> [return: bb1, unwind continue]
+
+========== [5] call to unsafe function `Binder { value: unsafe fn(*const i32) -> i32, bound_vars: [] }` at ../testcases.rs:54:22: 54:27
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).50),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:54:22: 54:24 (#0),
+                    res: Local(
+                        HirId(DefId(0:13 ~ testcases[2ea0]::main).45),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: fp#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).51),
+                            res: Local(
+                                HirId(DefId(0:13 ~ testcases[2ea0]::main).45),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:54:22: 54:24 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).52),
+            kind: Path(
+                Resolved(
+                    None,
+                    Path {
+                        span: ../testcases.rs:54:25: 54:26 (#0),
+                        res: Local(
+                            HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                        ),
+                        segments: [
+                            PathSegment {
+                                ident: p#0,
+                                hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).53),
+                                res: Local(
+                                    HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                                ),
+                                args: None,
+                                infer_args: true,
+                                delegation_child_segment: false,
+                            },
+                        ],
+                    },
+                ),
+            ),
+            span: ../testcases.rs:54:25: 54:26 (#0),
+        },
+    ],
+)
+--- THIR
+Call { ty: Binder { value: unsafe fn(*const i32) -> i32, bound_vars: [] }, fun: e28, args: [e26], from_hir_call: true, f
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).45)) } : Binder { value: unsafe fn(*const i32) -> i32,
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).16)) } : *const i32
+
+--- MIR
+bb1: StorageLive(_9)
+bb1: _9 = copy _7
+bb1: StorageLive(_10)
+bb1: _10 = copy _2
+bb1: _8 = move _9(move _10) -> [return: bb2, unwind continue]
+bb2: StorageDead(_10)
+bb2: StorageDead(_9)
+
+========== [6] call to unsafe function `FnDef(DefId(0:8 ~ testcases[2ea0]::{extern#0}::labs), Binder { value: [], bound_vars: [] })` at ../testcases.rs:58:22: 58:30
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).60),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:58:22: 58:26 (#0),
+                    res: Def(
+                        Fn,
+                        DefId(0:8 ~ testcases[2ea0]::{extern#0}::labs),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: labs#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).61),
+                            res: Def(
+                                Fn,
+                                DefId(0:8 ~ testcases[2ea0]::{extern#0}::labs),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:58:22: 58:26 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).62),
+            kind: Unary(
+                Neg,
+                Expr {
+                    hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).63),
+                    kind: Lit(
+                        Spanned {
+                            node: Int(
+                                Pu128(
+                                    5,
+                                ),
+                                Unsuffixed,
+                            ),
+                            span: ../testcases.rs:58:28: 58:29 (#0),
+                        },
+                    ),
+                    span: ../testcases.rs:58:28: 58:29 (#0),
+                },
+            ),
+            span: ../testcases.rs:58:27: 58:29 (#0),
+        },
+    ],
+)
+--- THIR
+Call { ty: FnDef(DefId(0:8 ~ testcases[2ea0]::{extern#0}::labs), Binder { value: [], bound_vars: [] }), fun: e36, args: 
+ZstLiteral { user_ty: None } : FnDef(DefId(0:8 ~ testcases[2ea0]::{extern#0}::labs), Binder { value: [], bound_vars: [] 
+Literal { lit: Spanned { node: Int(Pu128(5), Unsuffixed), span: ../testcases.rs:58:28: 58:29 (#0) }, neg: true } : i64
+
+--- MIR
+bb2: _11 = labs(const -5_i64) -> [return: bb3, unwind unreachable]
+
+========== [7] call to unsafe function `FnDef(DefId(2:15956 ~ core[d059]::slice::{impl#0}::get_unchecked), Binder { value: [i32, usize], bound_vars: [Region(BrNamed(DefId(2:80547 ~ core[d059]::slice::{impl#0}::get_unchecked::'_)))] })` at ../testcases.rs:62:23: 62:41
+--- HIR
+MethodCall(
+    PathSegment {
+        ident: get_unchecked#0,
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).95),
+        res: Err,
+        args: None,
+        infer_args: true,
+        delegation_child_segment: false,
+    },
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).96),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:62:23: 62:24 (#0),
+                    res: Local(
+                        HirId(DefId(0:13 ~ testcases[2ea0]::main).89),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: v#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).97),
+                            res: Local(
+                                HirId(DefId(0:13 ~ testcases[2ea0]::main).89),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:62:23: 62:24 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).98),
+            kind: Lit(
+                Spanned {
+                    node: Int(
+                        Pu128(
+                            1,
+                        ),
+                        Unsuffixed,
+                    ),
+                    span: ../testcases.rs:62:39: 62:40 (#0),
+                },
+            ),
+            span: ../testcases.rs:62:39: 62:40 (#0),
+        },
+    ],
+    ../testcases.rs:62:25: 62:41 (#0),
+)
+--- THIR
+Call { ty: FnDef(DefId(2:15956 ~ core[d059]::slice::{impl#0}::get_unchecked), Binder { value: [i32, usize], bound_vars: 
+ZstLiteral { user_ty: None } : FnDef(DefId(2:15956 ~ core[d059]::slice::{impl#0}::get_unchecked), Binder { value: [i32, 
+Borrow { borrow_kind: Shared, arg: e65 } : &'{erased} [i32]
+Deref { arg: e64 } : [i32]
+Call { ty: FnDef(DefId(2:4751 ~ core[d059]::ops::deref::Deref::deref), Binder { value: [std::vec::Vec<i32, std::alloc::G
+ZstLiteral { user_ty: None } : FnDef(DefId(2:4751 ~ core[d059]::ops::deref::Deref::deref), Binder { value: [std::vec::Ve
+Borrow { borrow_kind: Shared, arg: e61 } : &'{erased} std::vec::Vec<i32, std::alloc::Global>
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).89)) } : std::vec::Vec<i32, std::alloc::Global>
+Literal { lit: Spanned { node: Int(Pu128(1), Unsuffixed), span: ../testcases.rs:62:39: 62:40 (#0) }, neg: false } : usiz
+
+--- MIR
+bb5: StorageLive(_16)
+bb5: StorageLive(_17)
+bb5: StorageLive(_18)
+bb5: StorageLive(_19)
+bb5: _19 = &_12
+bb5: _18 = <std::vec::Vec<i32> as std::ops::Deref>::deref(move _19) -> [return: bb6, unwind: bb30]
+bb6: _17 = &(*_18)
+bb6: StorageDead(_19)
+bb6: _16 = core::slice::<impl [i32]>::get_unchecked::<usize>(move _17, const 1_usize) -> [return: bb7, unwind: bb30]
+bb7: StorageDead(_17)
+
+========== [8] use of static mut at ../testcases.rs:65:9: 65:16
+--- HIR
+Path(
+    Resolved(
+        None,
+        Path {
+            span: ../testcases.rs:65:9: 65:16 (#0),
+            res: Def(
+                Static {
+                    safety: Safe,
+                    mutability: Mut,
+                    nested: false,
+                },
+                DefId(0:5 ~ testcases[2ea0]::COUNTER),
+            ),
+            segments: [
+                PathSegment {
+                    ident: COUNTER#0,
+                    hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).105),
+                    res: Def(
+                        Static {
+                            safety: Safe,
+                            mutability: Mut,
+                            nested: false,
+                        },
+                        DefId(0:5 ~ testcases[2ea0]::COUNTER),
+                    ),
+                    args: None,
+                    infer_args: true,
+                    delegation_child_segment: false,
+                },
+            ],
+        },
+    ),
+)
+--- THIR
+Deref { arg: e77 } : u32
+StaticRef { alloc_id: alloc1, ty: *mut u32, def_id: DefId(0:5 ~ testcases[2ea0]::COUNTER) } : *mut u32
+
+--- MIR
+bb7: StorageLive(_21)
+bb7: _21 = const {alloc1: *mut u32}
+
+========== [9] use of static mut at ../testcases.rs:67:22: 67:29
+--- HIR
+Path(
+    Resolved(
+        None,
+        Path {
+            span: ../testcases.rs:67:22: 67:29 (#0),
+            res: Def(
+                Static {
+                    safety: Safe,
+                    mutability: Mut,
+                    nested: false,
+                },
+                DefId(0:5 ~ testcases[2ea0]::COUNTER),
+            ),
+            segments: [
+                PathSegment {
+                    ident: COUNTER#0,
+                    hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).113),
+                    res: Def(
+                        Static {
+                            safety: Safe,
+                            mutability: Mut,
+                            nested: false,
+                        },
+                        DefId(0:5 ~ testcases[2ea0]::COUNTER),
+                    ),
+                    args: None,
+                    infer_args: true,
+                    delegation_child_segment: false,
+                },
+            ],
+        },
+    ),
+)
+--- THIR
+Deref { arg: e86 } : u32
+StaticRef { alloc_id: alloc1, ty: *mut u32, def_id: DefId(0:5 ~ testcases[2ea0]::COUNTER) } : *mut u32
+
+--- MIR
+bb33: _141 = copy _24 as *const () (PtrToPtr)
+bb33: _142 = copy _141 as usize (Transmute)
+bb33: _143 = Ne(const <u32 as std::mem::SizedTypeProperties>::SIZE, const 0_usize)
+bb33: _144 = Eq(copy _142, const 0_usize)
+bb33: _145 = BitAnd(copy _144, copy _143)
+bb33: _146 = Not(copy _145)
+bb33: assert(copy _146, "null pointer dereference occurred") -> [success: bb42, unwind unreachable]
+bb41: StorageLive(_24)
+bb41: _24 = const {alloc1: *mut u32}
+bb41: _92 = copy _24 as *const () (PtrToPtr)
+bb41: _93 = copy _92 as usize (Transmute)
+bb41: _94 = Sub(const <u32 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize)
+bb41: _95 = BitAnd(copy _93, copy _94)
+bb41: _96 = Eq(copy _95, const 0_usize)
+bb41: assert(copy _96, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <u32 as std::mem::SizedTypeProperties>::ALIGN, copy _93) -> [success: bb33, unwind unreachable]
+bb42: _23 = copy (*_24)
+
+========== [10] use of extern static at ../testcases.rs:71:28: 71:35
+--- HIR
+Path(
+    Resolved(
+        None,
+        Path {
+            span: ../testcases.rs:71:28: 71:35 (#0),
+            res: Def(
+                Static {
+                    safety: Unsafe,
+                    mutability: Not,
+                    nested: false,
+                },
+                DefId(0:7 ~ testcases[2ea0]::{extern#0}::environ),
+            ),
+            segments: [
+                PathSegment {
+                    ident: environ#0,
+                    hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).120),
+                    res: Def(
+                        Static {
+                            safety: Unsafe,
+                            mutability: Not,
+                            nested: false,
+                        },
+                        DefId(0:7 ~ testcases[2ea0]::{extern#0}::environ),
+                    ),
+                    args: None,
+                    infer_args: true,
+                    delegation_child_segment: false,
+                },
+            ],
+        },
+    ),
+)
+--- THIR
+Deref { arg: e91 } : *const *const i8
+StaticRef { alloc_id: alloc2, ty: *const *const *const i8, def_id: DefId(0:7 ~ testcases[2ea0]::{extern#0}::environ) } :
+
+--- MIR
+bb32: _147 = copy _26 as *const () (PtrToPtr)
+bb32: _148 = copy _147 as usize (Transmute)
+bb32: _149 = Ne(const <*const *const i8 as std::mem::SizedTypeProperties>::SIZE, const 0_usize)
+bb32: _150 = Eq(copy _148, const 0_usize)
+bb32: _151 = BitAnd(copy _150, copy _149)
+bb32: _152 = Not(copy _151)
+bb32: assert(copy _152, "null pointer dereference occurred") -> [success: bb43, unwind unreachable]
+bb42: StorageLive(_26)
+bb42: _26 = const {alloc2: *const *const *const i8}
+bb42: _87 = copy _26 as *const () (PtrToPtr)
+bb42: _88 = copy _87 as usize (Transmute)
+bb42: _89 = Sub(const <*const *const i8 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize)
+bb42: _90 = BitAnd(copy _88, copy _89)
+bb42: _91 = Eq(copy _90, const 0_usize)
+bb42: assert(copy _91, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <*const *const i8 as std::mem::SizedTypeProperties>::ALIGN, copy _88) -> [success: bb32, unwind unreachable]
+bb43: _25 = copy (*_26)
+
+========== [11] union field access at ../testcases.rs:75:25: 75:28
+--- HIR
+Field(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).134),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:75:25: 75:26 (#0),
+                    res: Local(
+                        HirId(DefId(0:13 ~ testcases[2ea0]::main).129),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: u#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).135),
+                            res: Local(
+                                HirId(DefId(0:13 ~ testcases[2ea0]::main).129),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:75:25: 75:26 (#0),
+    },
+    f#0,
+)
+--- THIR
+Field { lhs: e101, variant_index: 0, name: 1 } : f32
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).129)) } : IntOrFloat
+
+--- MIR
+bb43: _28 = copy (_27.1: f32)
+
+========== [12] union field read via pattern at ../testcases.rs:79:13: 79:29
+--- HIR
+Struct(
+    Resolved(
+        None,
+        Path {
+            span: ../testcases.rs:79:13: 79:23 (#0),
+            res: Def(
+                Union,
+                DefId(0:14 ~ testcases[2ea0]::IntOrFloat),
+            ),
+            segments: [
+                PathSegment {
+                    ident: IntOrFloat#0,
+                    hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).146),
+                    res: Def(
+                        Union,
+                        DefId(0:14 ~ testcases[2ea0]::IntOrFloat),
+                    ),
+                    args: None,
+                    infer_args: true,
+                    delegation_child_segment: false,
+                },
+            ],
+        },
+    ),
+    [
+        PatField {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).147),
+            ident: i#0,
+            pat: Pat {
+                hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).148),
+                kind: Binding(
+                    BindingMode(
+                        No,
+                        Not,
+                    ),
+                    HirId(DefId(0:13 ~ testcases[2ea0]::main).148),
+                    i#0,
+                    None,
+                ),
+                span: ../testcases.rs:79:26: 79:27 (#0),
+                default_binding_modes: true,
+            },
+            is_shorthand: true,
+            span: ../testcases.rs:79:26: 79:27 (#0),
+        },
+    ],
+    None,
+)
+--- THIR
+pattern Leaf { subpatterns: [FieldPat { field: 0, pattern: Pat { ty: u32, span: ../testcases.rs:79:26: 79:27 (#0), extra
+pattern Binding { name: "i", mode: BindingMode(No, Not), var: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).148))
+
+--- MIR
+bb43: StorageLive(_30)
+bb43: _30 = copy (_27.0: u32)
+
+========== [13] inline assembly at ../testcases.rs:86:9: 86:31
+--- HIR
+InlineAsm(
+    InlineAsm {
+        asm_macro: Asm,
+        template: [
+            String(
+                "nop",
+            ),
+        ],
+        template_strs: [
+            (
+                "nop",
+                Some(
+                    "\"nop\"",
+                ),
+                ../testcases.rs:86:25: 86:30 (#0),
+            ),
+        ],
+        operands: [],
+        options: ,
+        line_spans: [
+            ../testcases.rs:86:26: 86:29 (#0),
+        ],
+    },
+)
+--- THIR
+InlineAsm(InlineAsmExpr { asm_macro: Asm, template: [String("nop")], operands: [], options: , line_spans: [../testcases.
+
+--- MIR
+bb9: StorageDead(_32)
+bb43: StorageLive(_32)
+bb43: _32 = const ()
+bb43: asm!("nop", options()) -> [return: bb9, unwind unreachable]
+
+========== [14] call to unsafe function `FnDef(DefId(0:9 ~ testcases[2ea0]::needs_avx2), Binder { value: [], bound_vars: [] })` at ../testcases.rs:92:26: 92:38
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).172),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:92:26: 92:36 (#0),
+                    res: Def(
+                        Fn,
+                        DefId(0:9 ~ testcases[2ea0]::needs_avx2),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: needs_avx2#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).173),
+                            res: Def(
+                                Fn,
+                                DefId(0:9 ~ testcases[2ea0]::needs_avx2),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:92:26: 92:36 (#0),
+    },
+    [],
+)
+--- THIR
+Call { ty: FnDef(DefId(0:9 ~ testcases[2ea0]::needs_avx2), Binder { value: [], bound_vars: [] }), fun: e125, args: [], f
+ZstLiteral { user_ty: None } : FnDef(DefId(0:9 ~ testcases[2ea0]::needs_avx2), Binder { value: [], bound_vars: [] })
+
+--- MIR
+bb12: _36 = needs_avx2() -> [return: bb13, unwind: bb30]
+
+========== [15] call to unsafe function `FnDef(DefId(1:2230 ~ std[fb80]::env::set_var), Binder { value: [&'{erased} str, &'{erased} str], bound_vars: [] })` at ../testcases.rs:97:9: 97:46
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).181),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:97:9: 97:26 (#0),
+                    res: Def(
+                        Fn,
+                        DefId(1:2230 ~ std[fb80]::env::set_var),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: std#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).182),
+                            res: Def(
+                                Mod,
+                                DefId(1:0 ~ std[fb80]),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                        PathSegment {
+                            ident: env#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).183),
+                            res: Def(
+                                Mod,
+                                DefId(1:2180 ~ std[fb80]::env),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                        PathSegment {
+                            ident: set_var#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).184),
+                            res: Def(
+                                Fn,
+                                DefId(1:2230 ~ std[fb80]::env::set_var),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:97:9: 97:26 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).185),
+            kind: Lit(
+                Spanned {
+                    node: Str(
+                        "UNSAFE_DEMO",
+                        Cooked,
+                    ),
+                    span: ../testcases.rs:97:27: 97:40 (#0),
+                },
+            ),
+            span: ../testcases.rs:97:27: 97:40 (#0),
+        },
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).186),
+            kind: Lit(
+                Spanned {
+                    node: Str(
+                        "1",
+                        Cooked,
+                    ),
+                    span: ../testcases.rs:97:42: 97:45 (#0),
+                },
+            ),
+            span: ../testcases.rs:97:42: 97:45 (#0),
+        },
+    ],
+)
+--- THIR
+Call { ty: FnDef(DefId(1:2230 ~ std[fb80]::env::set_var), Binder { value: [&'{erased} str, &'{erased} str], bound_vars: 
+ZstLiteral { user_ty: None } : FnDef(DefId(1:2230 ~ std[fb80]::env::set_var), Binder { value: [&'{erased} str, &'{erased
+Literal { lit: Spanned { node: Str("UNSAFE_DEMO", Cooked), span: ../testcases.rs:97:27: 97:40 (#0) }, neg: false } : &'{
+Literal { lit: Spanned { node: Str("1", Cooked), span: ../testcases.rs:97:42: 97:45 (#0) }, neg: false } : &'{erased} st
+
+--- MIR
+bb15: StorageLive(_38)
+bb15: _38 = std::env::set_var::<&str, &str>(const "UNSAFE_DEMO", const "1") -> [return: bb16, unwind: bb30]
+
+========== [16] call to unsafe function `FnDef(DefId(0:10 ~ testcases[2ea0]::double_raw), Binder { value: [], bound_vars: [] })` at ../testcases.rs:100:19: 100:32
+--- HIR
+Call(
+    Expr {
+        hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).193),
+        kind: Path(
+            Resolved(
+                None,
+                Path {
+                    span: ../testcases.rs:100:19: 100:29 (#0),
+                    res: Def(
+                        Fn,
+                        DefId(0:10 ~ testcases[2ea0]::double_raw),
+                    ),
+                    segments: [
+                        PathSegment {
+                            ident: double_raw#0,
+                            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).194),
+                            res: Def(
+                                Fn,
+                                DefId(0:10 ~ testcases[2ea0]::double_raw),
+                            ),
+                            args: None,
+                            infer_args: true,
+                            delegation_child_segment: false,
+                        },
+                    ],
+                },
+            ),
+        ),
+        span: ../testcases.rs:100:19: 100:29 (#0),
+    },
+    [
+        Expr {
+            hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).195),
+            kind: Path(
+                Resolved(
+                    None,
+                    Path {
+                        span: ../testcases.rs:100:30: 100:31 (#0),
+                        res: Local(
+                            HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                        ),
+                        segments: [
+                            PathSegment {
+                                ident: p#0,
+                                hir_id: HirId(DefId(0:13 ~ testcases[2ea0]::main).196),
+                                res: Local(
+                                    HirId(DefId(0:13 ~ testcases[2ea0]::main).16),
+                                ),
+                                args: None,
+                                infer_args: true,
+                                delegation_child_segment: false,
+                            },
+                        ],
+                    },
+                ),
+            ),
+            span: ../testcases.rs:100:30: 100:31 (#0),
+        },
+    ],
+)
+--- THIR
+Call { ty: FnDef(DefId(0:10 ~ testcases[2ea0]::double_raw), Binder { value: [], bound_vars: [] }), fun: e147, args: [e14
+ZstLiteral { user_ty: None } : FnDef(DefId(0:10 ~ testcases[2ea0]::double_raw), Binder { value: [], bound_vars: [] })
+VarRef { id: LocalVarId(HirId(DefId(0:13 ~ testcases[2ea0]::main).16)) } : *const i32
+
+--- MIR
+bb16: StorageLive(_40)
+bb16: _40 = copy _2
+bb16: _39 = double_raw(move _40) -> [return: bb17, unwind: bb30]
+bb17: StorageDead(_40)

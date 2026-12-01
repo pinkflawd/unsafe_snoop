@@ -1,0 +1,8 @@
+[package]
+name = "unsafe_snoop"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.rust-analyzer]
+rustc_private = true
+
